@@ -1,0 +1,34 @@
+{
+  "expo": {
+    "name": "Phone sample",
+    "slug": "multifactor-phone-sample",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "com.multifactor.samples.phone.reactnative",
+      "appleTeamId": "ZX649F5L4B",
+      "associatedDomains": ["webcredentials:phone-samples.example.com"]
+    },
+    "android": {
+      "package": "com.multifactor.samples.phone.reactnative",
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "phone-samples.example.com",
+              "path": "/multifactor/return"
+            }
+          ],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ]
+    },
+    "plugins": [
+      ["expo-build-properties", { "ios": { "deploymentTarget": "17.4" } }]
+    ]
+  }
+}

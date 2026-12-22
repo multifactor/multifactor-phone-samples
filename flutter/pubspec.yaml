@@ -1,0 +1,24 @@
+name: multifactor_phone_sample
+description: A Flutter app that connects an account through Multifactor's window, opened in the phone's own browser sheet.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  crypto: ^3.0.8
+  # The phone's own sheet: ASWebAuthenticationSession on an iPhone, Chrome's
+  # Auth Tab on Android.
+  flutter_web_auth_2: ^6.1.0
+  http: ^1.7.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

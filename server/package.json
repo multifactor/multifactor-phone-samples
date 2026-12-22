@@ -1,0 +1,26 @@
+{
+  "name": "multifactor-phone-samples-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The small server the Multifactor phone samples call: it opens the window for a phone app and confirms the share.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node build.mjs && node --enable-source-maps dist/node.mjs",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "multifactor": "^0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.28.1",
+    "typescript": "^5.9.0",
+    "wrangler": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

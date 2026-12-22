@@ -1,0 +1,5 @@
+node_modules/
+.expo/
+# Made by `npx expo prebuild`
+ios/
+android/

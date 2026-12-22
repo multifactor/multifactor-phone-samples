@@ -1,0 +1,4 @@
+# Made by `xcodegen generate` and by builds
+PhoneSample.xcodeproj/
+PhoneSample/PhoneSample.entitlements
+build/

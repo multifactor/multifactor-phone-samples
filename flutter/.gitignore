@@ -1,0 +1,20 @@
+# Flutter's own, and what `flutter create .` makes around the committed
+# AndroidManifest.xml (see README.md)
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+pubspec.lock
+*.iml
+.idea/
+.metadata
+ios/
+android/*
+!android/app/
+android/app/*
+!android/app/src/
+android/app/src/*
+!android/app/src/main/
+android/app/src/main/*
+!android/app/src/main/AndroidManifest.xml

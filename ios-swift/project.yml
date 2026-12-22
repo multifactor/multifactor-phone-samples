@@ -1,0 +1,69 @@
+# The Swift phone sample: one SwiftUI screen that connects an account through
+# Multifactor's window, opened in the phone's own browser sheet.
+#
+#   brew install xcodegen && xcodegen generate && open PhoneSample.xcodeproj
+#
+# SAMPLE_SERVER_HOST is the host of the samples' server (../server), which
+# also serves the return link https://<host>/multifactor/return and the
+# apple-app-site-association file that lists this app. Change it, the bundle
+# id and the team to yours.
+name: PhoneSample
+options:
+  bundleIdPrefix: com.multifactor.samples
+  deploymentTarget:
+    # ASWebAuthenticationSession's https return needs iOS 17.4.
+    iOS: "17.4"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ZX649F5L4B
+    SAMPLE_SERVER_HOST: phone-samples.example.com
+targets:
+  PhoneSample:
+    type: application
+    platform: iOS
+    sources: [PhoneSample]
+    entitlements:
+      path: PhoneSample/PhoneSample.entitlements
+      properties:
+        # The return link's site, so the sheet hands that link to this app
+        # alone (its apple-app-site-association lists the app under
+        # webcredentials).
+        com.apple.developer.associated-domains:
+          - webcredentials:$(SAMPLE_SERVER_HOST)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.multifactor.samples.phone
+        PRODUCT_NAME: PhoneSample
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        INFOPLIST_FILE: PhoneSample/Info.plist
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Phone sample
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+  PhoneSampleTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [PhoneSampleTests]
+    dependencies:
+      - target: PhoneSample
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.multifactor.samples.phone.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/PhoneSample.app/PhoneSample
+        BUNDLE_LOADER: $(TEST_HOST)
+schemes:
+  PhoneSample:
+    build:
+      targets:
+        PhoneSample: all
+        PhoneSampleTests: [test]
+    test:
+      targets: [PhoneSampleTests]
