@@ -12,7 +12,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "multifactor": "^1.0.0"
+    "multifactor": "^1.0.1"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
